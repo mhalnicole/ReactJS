@@ -28,7 +28,7 @@ export default function Dashboard({ user, onLogout }) {
   const initial = currentUser.username ? currentUser.username.charAt(0).toUpperCase() : 'U';
 
   return (
-    <div className="dashboard-container-wrapper">
+    <div className="dashboard-wrapper">
       <div className="dashboard-card">
         {/* Top Navigation */}
         <div className="dashboard-nav">

@@ -17,7 +17,7 @@ export default function App() {
 
   return (
     <Router>
-      <div className="app-container">
+      <main className="main-layout">
         <Routes>
           <Route path="/" element={<Navigate to={user ? "/dashboard" : "/login"} replace />} />
           <Route path="/register" element={<Register />} />
@@ -25,7 +25,7 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard user={user} onLogout={() => setUser(null)} />} />
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
-      </div>
+      </main>
     </Router>
   );
 }
