@@ -51,42 +51,25 @@ export default function Dashboard({ user, onLogout }) {
           <div className="user-avatar">{initial}</div>
           <div className="user-hero-text">
             <h3>Welcome back, {currentUser.username}!</h3>
-            <p>You are successfully authenticated with your Spring Boot backend session.</p>
+            <p>You have successfully logged in to your account.</p>
           </div>
         </div>
 
-        {/* Stats Grid */}
+        {/* Clean, Simple Stats Grid */}
         <div className="dashboard-grid">
           <div className="stat-card">
             <div className="stat-label">User ID</div>
             <div className="stat-value">#{currentUser.id}</div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Current Status</div>
+            <div className="stat-label">Username</div>
+            <div className="stat-value">{currentUser.username}</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">Status</div>
             <div className="stat-value">
               <span className="badge-live">Active</span>
             </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Security Protocol</div>
-            <div className="stat-value">Protected</div>
-          </div>
-        </div>
-
-        {/* Account Details Section */}
-        <div className="details-card">
-          <h4>Account Profile</h4>
-          <div className="detail-row">
-            <span className="label">Username</span>
-            <span className="value">{currentUser.username}</span>
-          </div>
-          <div className="detail-row">
-            <span className="label">Database Record</span>
-            <span className="value">MariaDB - `users` Table</span>
-          </div>
-          <div className="detail-row">
-            <span className="label">Backend Host</span>
-            <span className="value">http://localhost:8080</span>
           </div>
         </div>
       </div>
