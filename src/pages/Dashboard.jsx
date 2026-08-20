@@ -24,31 +24,69 @@ export default function Dashboard({ user, onLogout }) {
 
   if (!currentUser) return null;
 
-  return (
-    <div className="dashboard-card">
-      <div className="dashboard-header">
-        <h2>🎉 User Dashboard</h2>
-        <button onClick={handleLogout} className="btn-secondary">
-          Logout
-        </button>
-      </div>
+  // Get user avatar initial
+  const initial = currentUser.username ? currentUser.username.charAt(0).toUpperCase() : 'U';
 
-      <div className="dashboard-body">
-        <div className="welcome-banner">
-          <h3>Welcome, <span className="highlight">{currentUser.username}</span>!</h3>
-          <p>You have successfully logged in to the application.</p>
+  return (
+    <div className="dashboard-container-wrapper">
+      <div className="dashboard-card">
+        {/* Top Navigation */}
+        <div className="dashboard-nav">
+          <div className="nav-brand">
+            <div className="nav-brand-logo">A</div>
+            <span>AuthPortal</span>
+          </div>
+          <button onClick={handleLogout} className="btn-logout">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Sign Out
+          </button>
         </div>
 
-        <div className="profile-info">
-          <h4>Account Details</h4>
-          <div className="info-row">
-            <strong>User ID:</strong> <span>#{currentUser.id}</span>
+        {/* User Welcome Banner */}
+        <div className="user-hero">
+          <div className="user-avatar">{initial}</div>
+          <div className="user-hero-text">
+            <h3>Welcome back, {currentUser.username}!</h3>
+            <p>You are successfully authenticated with your Spring Boot backend session.</p>
           </div>
-          <div className="info-row">
-            <strong>Username:</strong> <span>{currentUser.username}</span>
+        </div>
+
+        {/* Stats Grid */}
+        <div className="dashboard-grid">
+          <div className="stat-card">
+            <div className="stat-label">User ID</div>
+            <div className="stat-value">#{currentUser.id}</div>
           </div>
-          <div className="info-row">
-            <strong>Authentication Status:</strong> <span className="badge-active">Authenticated</span>
+          <div className="stat-card">
+            <div className="stat-label">Current Status</div>
+            <div className="stat-value">
+              <span className="badge-live">Active</span>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">Security Protocol</div>
+            <div className="stat-value">Protected</div>
+          </div>
+        </div>
+
+        {/* Account Details Section */}
+        <div className="details-card">
+          <h4>Account Profile</h4>
+          <div className="detail-row">
+            <span className="label">Username</span>
+            <span className="value">{currentUser.username}</span>
+          </div>
+          <div className="detail-row">
+            <span className="label">Database Record</span>
+            <span className="value">MariaDB - `users` Table</span>
+          </div>
+          <div className="detail-row">
+            <span className="label">Backend Host</span>
+            <span className="value">http://localhost:8080</span>
           </div>
         </div>
       </div>
