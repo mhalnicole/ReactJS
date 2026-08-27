@@ -20,7 +20,6 @@ public class ServiceRequestController {
         this.serviceRequestRepository = serviceRequestRepository;
     }
 
-    // Helper method to retrieve username from JWT Authentication
     private String getAuthenticatedUsername(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()) {
             return null;
@@ -28,7 +27,6 @@ public class ServiceRequestController {
         return authentication.getName();
     }
 
-    // POST /api/requests - Create a new service request
     @PostMapping
     public ResponseEntity<?> createRequest(@RequestBody ServiceRequest request, Authentication authentication) {
         String username = getAuthenticatedUsername(authentication);
@@ -43,14 +41,12 @@ public class ServiceRequestController {
             return ResponseEntity.badRequest().body("Category is required");
         }
 
-        // Ownership is derived strictly from the JWT authentication context
         request.setCreatedBy(username);
         ServiceRequest savedRequest = serviceRequestRepository.save(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(savedRequest);
     }
 
-    // GET /api/requests - Retrieve all service requests for the logged-in user
     @GetMapping
     public ResponseEntity<?> getOwnRequests(Authentication authentication) {
         String username = getAuthenticatedUsername(authentication);
@@ -62,7 +58,6 @@ public class ServiceRequestController {
         return ResponseEntity.ok(requests);
     }
 
-    // GET /api/requests/{id} - Retrieve a specific service request by ID
     @GetMapping("/{id}")
     public ResponseEntity<?> getRequestById(@PathVariable Long id, Authentication authentication) {
         String username = getAuthenticatedUsername(authentication);
@@ -77,7 +72,6 @@ public class ServiceRequestController {
 
         ServiceRequest request = requestOpt.get();
 
-        // Enforce ownership: User B cannot view User A's service request
         if (!request.getCreatedBy().equals(username)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("Access Denied: You do not own this service request.");
@@ -86,7 +80,6 @@ public class ServiceRequestController {
         return ResponseEntity.ok(request);
     }
 
-    // PUT /api/requests/{id} - Update an existing service request
     @PutMapping("/{id}")
     public ResponseEntity<?> updateRequest(@PathVariable Long id,
                                            @RequestBody ServiceRequest updatedData,
@@ -103,7 +96,6 @@ public class ServiceRequestController {
 
         ServiceRequest existingRequest = requestOpt.get();
 
-        // Enforce ownership: User B cannot update User A's service request
         if (!existingRequest.getCreatedBy().equals(username)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("Access Denied: You cannot modify another user's service request.");
@@ -123,7 +115,6 @@ public class ServiceRequestController {
         return ResponseEntity.ok(saved);
     }
 
-    // DELETE /api/requests/{id} - Delete an existing service request
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteRequest(@PathVariable Long id, Authentication authentication) {
         String username = getAuthenticatedUsername(authentication);
@@ -138,7 +129,6 @@ public class ServiceRequestController {
 
         ServiceRequest existingRequest = requestOpt.get();
 
-        // Enforce ownership: User B cannot delete User A's service request
         if (!existingRequest.getCreatedBy().equals(username)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("Access Denied: You cannot delete another user's service request.");
