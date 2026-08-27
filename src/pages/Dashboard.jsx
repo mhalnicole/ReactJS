@@ -426,79 +426,80 @@ export default function Dashboard({ user, onLogout }) {
           </div>
         )}
 
-        {/* Create / Edit Modal Dialog */}
-        {isModalOpen && (
-          <div className="modal-backdrop">
-            <div className="modal-content">
-              <div className="modal-header">
-                <h3>{editingRequest ? `Edit Service Request #${editingRequest.id}` : 'Create New Service Request'}</h3>
-                <button onClick={handleCloseModal} className="btn-close-modal">✕</button>
+      </div>
+
+      {/* Create / Edit Modal Dialog (Rendered at Root Level for Proper Overlay) */}
+      {isModalOpen && (
+        <div className="modal-backdrop" onClick={handleCloseModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>{editingRequest ? `Edit Service Request #${editingRequest.id}` : 'Create New Service Request'}</h3>
+              <button type="button" onClick={handleCloseModal} className="btn-close-modal">✕</button>
+            </div>
+
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label htmlFor="title">Title</label>
+                <input
+                  id="title"
+                  type="text"
+                  name="title"
+                  placeholder="e.g. Fix Lab PC 21"
+                  value={formData.title}
+                  onChange={handleFormChange}
+                  required
+                />
               </div>
 
-              <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <label htmlFor="title">Title</label>
-                  <input
-                    id="title"
-                    type="text"
-                    name="title"
-                    placeholder="e.g. Fix Lab PC 21"
-                    value={formData.title}
-                    onChange={handleFormChange}
-                    required
-                  />
-                </div>
+              <div className="form-group">
+                <label htmlFor="category">Category</label>
+                <select
+                  id="category"
+                  name="category"
+                  value={formData.category}
+                  onChange={handleFormChange}
+                  className="form-select"
+                >
+                  <option value="Hardware">Hardware</option>
+                  <option value="Software">Software</option>
+                  <option value="Network">Network</option>
+                  <option value="Facilities">Facilities</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
 
-                <div className="form-group">
-                  <label htmlFor="category">Category</label>
-                  <select
-                    id="category"
-                    name="category"
-                    value={formData.category}
-                    onChange={handleFormChange}
-                    className="form-select"
-                  >
-                    <option value="Hardware">Hardware</option>
-                    <option value="Software">Software</option>
-                    <option value="Network">Network</option>
-                    <option value="Facilities">Facilities</option>
-                    <option value="General">General</option>
-                  </select>
-                </div>
+              <div className="form-group">
+                <label htmlFor="description">Description</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  rows="4"
+                  placeholder="Provide detailed information regarding your request..."
+                  value={formData.description}
+                  onChange={handleFormChange}
+                  className="form-textarea"
+                  required
+                ></textarea>
+              </div>
 
-                <div className="form-group">
-                  <label htmlFor="description">Description</label>
-                  <textarea
-                    id="description"
-                    name="description"
-                    rows="4"
-                    placeholder="Provide detailed information regarding your request..."
-                    value={formData.description}
-                    onChange={handleFormChange}
-                    className="form-textarea"
-                    required
-                  ></textarea>
-                </div>
-
-                <div className="modal-footer">
-                  <button type="button" onClick={handleCloseModal} className="btn-cancel" disabled={submitting}>
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn-save" disabled={submitting}>
-                    {submitting ? (
-                      <span className="spinner"></span>
-                    ) : editingRequest ? (
-                      'Save Changes'
-                    ) : (
-                      'Submit Request'
-                    )}
-                  </button>
-                </div>
-              </form>
-            </div>
+              <div className="modal-footer">
+                <button type="button" onClick={handleCloseModal} className="btn-cancel" disabled={submitting}>
+                  Cancel
+                </button>
+                <button type="submit" className="btn-save" disabled={submitting}>
+                  {submitting ? (
+                    <span className="spinner"></span>
+                  ) : editingRequest ? (
+                    'Save Changes'
+                  ) : (
+                    'Submit Request'
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
