@@ -9,7 +9,7 @@ import {
 
 export default function Dashboard({ user, onLogout }) {
   const [currentUser, setCurrentUser] = useState(user);
-  const [activeTab, setActiveTab] = useState('requests'); // 'dashboard' | 'requests' | 'profile'
+  const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'requests' | 'profile'
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [alert, setAlert] = useState({ type: '', message: '' });
@@ -162,16 +162,16 @@ export default function Dashboard({ user, onLogout }) {
   const initial = currentUser.username ? currentUser.username.charAt(0).toUpperCase() : 'U';
 
   return (
-    <div className="dashboard-wrapper">
-      <div className="dashboard-card">
-        {/* Top Navigation Bar with requested buttons */}
-        <div className="dashboard-nav">
-          <div className="nav-brand">
+    <div className="website-layout">
+      {/* Full-width Website Top Navbar */}
+      <header className="site-header">
+        <div className="header-inner">
+          <div className="nav-brand" onClick={() => setActiveTab('dashboard')} style={{ cursor: 'pointer' }}>
             <div className="nav-brand-logo">A</div>
             <span>AuthPortal</span>
           </div>
 
-          <div className="nav-right-actions">
+          <nav className="nav-right-actions">
             {/* 1. Dashboard Button */}
             <button
               onClick={() => setActiveTab('dashboard')}
@@ -222,9 +222,12 @@ export default function Dashboard({ user, onLogout }) {
               </svg>
               Sign Out
             </button>
-          </div>
+          </nav>
         </div>
+      </header>
 
+      {/* Main Website Page Content */}
+      <main className="site-container">
         {/* Global Feedback Alert */}
         {alert.message && (
           <div className={`alert ${alert.type === 'error' ? 'alert-error' : 'alert-success'}`}>
@@ -253,7 +256,7 @@ export default function Dashboard({ user, onLogout }) {
               <div className="user-avatar">{initial}</div>
               <div className="user-hero-text">
                 <h3>Welcome back, {currentUser.username}!</h3>
-                <p>Welcome to your authenticated student service request portal.</p>
+                <p>Authenticated Student Service Request Portal • Spring Security & JWT Protected</p>
               </div>
             </div>
 
@@ -274,15 +277,21 @@ export default function Dashboard({ user, onLogout }) {
               </div>
             </div>
 
-            <div className="dashboard-quick-actions">
-              <button onClick={() => { setActiveTab('requests'); handleOpenCreateModal(); }} className="btn-quick-action primary">
-                ➕ Create Service Request
-              </button>
-              <button onClick={() => setActiveTab('requests')} className="btn-quick-action secondary">
-                📋 View All Requests ({requests.length})
-              </button>
-              <button onClick={() => setActiveTab('profile')} className="btn-quick-action secondary">
-                👤 View Account Profile
+            {/* Prominent Action Banner */}
+            <div className="action-cta-box">
+              <div>
+                <h4>Need IT or Campus Assistance?</h4>
+                <p>Submit a new service request and our automated tracking system will handle it.</p>
+              </div>
+              <button
+                onClick={() => { setActiveTab('requests'); handleOpenCreateModal(); }}
+                className="btn-create-large"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Create Service Request
               </button>
             </div>
           </div>
@@ -425,10 +434,9 @@ export default function Dashboard({ user, onLogout }) {
             </div>
           </div>
         )}
+      </main>
 
-      </div>
-
-      {/* Create / Edit Modal Dialog (Rendered at Root Level for Proper Overlay) */}
+      {/* Create / Edit Modal Dialog */}
       {isModalOpen && (
         <div className="modal-backdrop" onClick={handleCloseModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
