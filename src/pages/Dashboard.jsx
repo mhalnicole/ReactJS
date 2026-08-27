@@ -24,7 +24,6 @@ export default function Dashboard({ user, onLogout }) {
 
   if (!currentUser) return null;
 
-  // Get user avatar initial
   const initial = currentUser.username ? currentUser.username.charAt(0).toUpperCase() : 'U';
 
   return (

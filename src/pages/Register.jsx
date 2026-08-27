@@ -21,7 +21,6 @@ export default function Register() {
     setError('');
     setSuccess('');
 
-    // Client-side Validation
     if (!formData.username.trim()) {
       setError('Username is required.');
       return;

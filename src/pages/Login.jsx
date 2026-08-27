@@ -20,7 +20,6 @@ export default function Login({ onLoginSuccess }) {
     setError('');
     setSuccess('');
 
-    // Client-side Validation
     if (!formData.username.trim()) {
       setError('Username is required.');
       return;
@@ -39,7 +38,6 @@ export default function Login({ onLoginSuccess }) {
 
       setSuccess('Authentication successful! Redirecting to dashboard...');
       
-      // Store only id and username in session (no plain text password)
       const loggedInUser = {
         id: response.data.id,
         username: response.data.username,
