@@ -38,6 +38,11 @@ export default function Login({ onLoginSuccess }) {
 
       setSuccess('Authentication successful! Redirecting to dashboard...');
       
+      // Store JWT token and user info
+      if (response.data.token) {
+        sessionStorage.setItem('token', response.data.token);
+      }
+
       const loggedInUser = {
         id: response.data.id,
         username: response.data.username,
