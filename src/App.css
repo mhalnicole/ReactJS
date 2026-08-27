@@ -303,7 +303,7 @@ h2 {
 }
 
 /* ========================================================
-   DASHBOARD & SERVICE REQUESTS STYLES
+   DASHBOARD & NAVIGATION BAR (TOP RIGHT BUTTONS)
    ======================================================== */
 .dashboard-wrapper {
   width: 100%;
@@ -337,9 +337,11 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 24px;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border-color);
   margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .nav-brand {
@@ -353,8 +355,8 @@ h2 {
 }
 
 .nav-brand-logo {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   background: var(--accent-gradient);
   border-radius: 12px;
   display: flex;
@@ -362,27 +364,46 @@ h2 {
   justify-content: center;
   font-weight: 800;
   color: white;
-  font-size: 18px;
+  font-size: 17px;
   box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
 }
 
-.nav-user-meta {
+/* Top Right Nav Buttons */
+.nav-right-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }
 
-.user-greeting {
-  font-size: 13.5px;
+.nav-tab-btn {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.user-greeting strong {
+.nav-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-main);
 }
 
+.nav-tab-btn.active {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 0 15px -3px rgba(99, 102, 241, 0.3);
+}
+
 .btn-logout {
-  padding: 9px 18px;
+  padding: 8px 16px;
   background: rgba(239, 68, 68, 0.1);
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.25);
@@ -390,10 +411,11 @@ h2 {
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  margin-left: 4px;
 }
 
 .btn-logout:hover {
@@ -401,6 +423,16 @@ h2 {
   border-color: #ef4444;
   color: #fca5a5;
   transform: translateY(-1px);
+}
+
+/* Tab Content Transitions */
+.tab-content-fade {
+  animation: fadeInTab 0.25s ease;
+}
+
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* User Welcome Banner */
@@ -428,6 +460,13 @@ h2 {
   color: white;
   box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
   flex-shrink: 0;
+}
+
+.user-avatar.large {
+  width: 76px;
+  height: 76px;
+  font-size: 32px;
+  border-radius: 22px;
 }
 
 .user-hero-text h3 {
@@ -507,6 +546,111 @@ h2 {
   background: #10b981;
   border-radius: 50%;
   box-shadow: 0 0 8px #10b981;
+}
+
+/* Quick Actions in Dashboard Tab */
+.dashboard-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.btn-quick-action {
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.btn-quick-action.primary {
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.5);
+}
+
+.btn-quick-action.primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-quick-action.secondary {
+  background: rgba(11, 15, 25, 0.5);
+  color: var(--text-main);
+}
+
+.btn-quick-action.secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Profile Tab */
+.profile-hero-card {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.08) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.profile-hero-info h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.profile-badge {
+  font-size: 13.5px;
+  color: #a5b4fc;
+  font-weight: 500;
+}
+
+.details-card {
+  background: rgba(11, 15, 25, 0.45);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 26px;
+}
+
+.details-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row .label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-row .value {
+  color: var(--text-main);
+  font-weight: 600;
 }
 
 /* Section Header */
