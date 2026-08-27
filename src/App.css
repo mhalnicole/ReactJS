@@ -3,7 +3,7 @@
 :root {
   --bg-primary: #0b0f19;
   --bg-secondary: #131b2e;
-  --bg-card: rgba(19, 27, 46, 0.85);
+  --bg-card: rgba(19, 27, 46, 0.9);
   --border-color: rgba(255, 255, 255, 0.08);
   --border-focus: #6366f1;
   --accent-primary: #6366f1;
@@ -26,17 +26,19 @@
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-body {
-  background-color: var(--bg-primary);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.2) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.18) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
-  background-attachment: fixed;
-  color: var(--text-main);
+html, body, #root {
+  width: 100%;
   min-height: 100vh;
   margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.16) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.14) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.14) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
 }
 
 .main-layout {
@@ -44,15 +46,18 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 40px 24px;
+  align-items: flex-start;
+  padding: 32px 24px;
 }
 
-/* Auth Cards (Login & Register) */
+/* ========================================================
+   AUTH PAGES (LOGIN & REGISTER - CENTERED CARD)
+   ======================================================== */
 .auth-wrapper {
   width: 100%;
   max-width: 460px;
   margin: auto;
+  padding-top: 40px;
 }
 
 .auth-card {
@@ -301,21 +306,23 @@ h2 {
 }
 
 /* ========================================================
-   DASHBOARD & NAVIGATION BAR (EXPANDED DESKTOP VIEW)
+   FULL-SCREEN RESPONSIVE DASHBOARD LAYOUT
    ======================================================== */
 .dashboard-wrapper {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 10px;
 }
 
 .dashboard-card {
+  width: 100%;
   background: var(--bg-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-color);
   border-radius: 24px;
-  padding: 38px 44px;
+  padding: 36px 44px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
   position: relative;
 }
@@ -331,6 +338,7 @@ h2 {
   border-radius: 24px 24px 0 0;
 }
 
+/* Top Navbar */
 .dashboard-nav {
   display: flex;
   justify-content: space-between;
@@ -698,7 +706,7 @@ h2 {
   background: rgba(11, 15, 25, 0.5);
   border: 1px solid var(--border-color);
   border-radius: 18px;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .requests-table {
@@ -739,7 +747,7 @@ h2 {
 }
 
 .req-main {
-  max-width: 280px;
+  max-width: 320px;
 }
 
 .req-title {
@@ -890,11 +898,12 @@ h2 {
 }
 
 /* ========================================================
-   MODAL STYLES (FULL-SCREEN PROPER OVERLAY)
+   MODAL STYLES (FULL SCREEN FIXED OVERLAY)
    ======================================================== */
 .modal-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
   background: rgba(0, 0, 0, 0.75);
@@ -904,7 +913,7 @@ h2 {
   justify-content: center;
   align-items: center;
   z-index: 99999;
-  padding: 24px;
+  padding: 20px;
   animation: fadeIn 0.2s ease;
 }
 
@@ -915,12 +924,12 @@ h2 {
 
 .modal-content {
   background: #131b2e;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 22px;
   width: 100%;
   max-width: 520px;
   padding: 32px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.9);
   animation: scaleUp 0.25s ease;
   position: relative;
   z-index: 100000;
